@@ -4,7 +4,6 @@ import com.lodestar.aileron.Aileron;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import org.lwjgl.glfw.GLFW;
 
 public class AileronClientKeybinds {
 
@@ -12,8 +11,9 @@ public class AileronClientKeybinds {
 
     public final static KeyMapping SMOKESTACK_BOOST = new KeyMapping(
             "key.aileron.smokestack_boost",
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_SPACE,
+            //~ if >26.2 'KEYSYM' -> 'KEYBOARD'
+            InputConstants.Type.KEYBOARD,
+            InputConstants.KEY_SPACE,
             KEYBIND_CATEGORY
     );
 
