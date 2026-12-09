@@ -1,7 +1,9 @@
 package com.lodestar.aileron.mixin;
 
 import com.lodestar.aileron.AileronGuiRender;
-import net.minecraft.client.DeltaTracker;
+//? <=26.3 {
+/*import net.minecraft.client.DeltaTracker;
+*///?}
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,8 +19,12 @@ public class GuiMixin {
             method = "extractItemHotbar",
             at = @At(
                     value = "INVOKE",
-                    //~ if >26.2 'blaze3d' -> 'renderpearl/api'
+                    //? >26.3 {
+                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+                    //?} else {
+                    /*//~ if >26.2 'blaze3d' -> 'renderpearl/api'
                     target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+                    *///?}
                     ordinal = 4
             ),
             index = 2
@@ -31,8 +37,12 @@ public class GuiMixin {
             method = "extractItemHotbar",
             at = @At(
                     value = "INVOKE",
-                    //~ if >26.2 'blaze3d' -> 'renderpearl/api'
+                    //? >26.3 {
+                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"
+                    //?} else {
+                    /*//~ if >26.2 'blaze3d' -> 'renderpearl/api'
                     target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"
+                    *///?}
             ),
             index = 6
     )
@@ -44,7 +54,11 @@ public class GuiMixin {
             method = "extractItemHotbar",
             at = @At(value = "TAIL")
     )
-	public void renderSmokeStackBar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	//? >26.3 {
+	public void renderSmokeStackBar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+	//?} else {
+	/*public void renderSmokeStackBar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	*///?}
 		AileronGuiRender.renderSmokeStackBar(graphics);
 	}
 }

@@ -4,7 +4,7 @@ import com.lodestar.aileron.accessor.AileronPlayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
 
@@ -43,7 +43,7 @@ public class AileronGuiRender {
             else texture = TEXTURE_EMPTY;
             int spriteX = screenX + ((xPos * 8) * (left ? -1 : 1));
             int spriteY = screenY - (yPos * 9);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, spriteX, spriteY, 9, 9);
+            graphics.blitSprite(GuiPipeline.TEXTURED, texture, spriteX, spriteY, 9, 9);
         }
     }
 }
