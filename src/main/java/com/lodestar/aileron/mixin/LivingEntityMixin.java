@@ -48,7 +48,7 @@ public abstract class LivingEntityMixin extends Entity {
 		fac *= 0.6 * Aileron.CONFIG.enchantments.cloudskipperSpeedMultiplier.get();
 		fac *= (1.0 - cloudskipperDrag);
 
-		if (fac > 0.1 && !level().isClientSide() && tickCount % ((int) (1.0 - fac) * 2 + 1) == 0) {
+		if (fac > 0.1 && !level().isClientSide() && tickCount % ((int) ((1.0 - fac) * 2) + 1) == 0) {
 			ServerLevel serverLevel = ((ServerLevel) level());
 
 			for (ServerPlayer player : serverLevel.players()) {

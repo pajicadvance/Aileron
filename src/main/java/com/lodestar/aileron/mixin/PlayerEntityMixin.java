@@ -333,7 +333,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements AileronP
 		Player self = (Player) (Object) this;
 		AttributeInstance attribute = self.getAttribute(AileronAttributes.CLOUDSKIPPER_DRAG);
 		if (attribute != null) {
-			return (int) attribute.getValue();
+			return attribute.getValue();
 		}
 		return 0;
 	}
